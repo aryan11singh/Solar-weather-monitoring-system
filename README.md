@@ -4,85 +4,72 @@ A real-time solar weather monitoring dashboard that tracks space weather conditi
 
 **Live Demo:** [Solar Weather Monitoring](https://solar-weather-monitoring.onrender.com)
 
-React Vite TailwindCSS License
+## 🌟 Features
 
-🌟 Features
-Real-Time Solar Data — Live monitoring of solar flares, coronal mass ejections (CMEs), geomagnetic storms, and solar energetic particles
-Interactive Dashboard — Clean, responsive interface with data visualizations
-Event Timeline — Historical view of recent solar events with detailed metadata
-Impact Assessment — Estimated Earth-impact predictions for tracked solar phenomena
-Dark/Light Mode — Comfortable viewing in any lighting condition
-🛠️ Tech Stack
-Category	Technology
-Frontend	React 18, JavaScript
-Build Tool	Vite
-Styling	Tailwind CSS
-API	NASA DONKI (Space Weather Database)
-Linting	ESLint
-🚀 Getting Started
-Prerequisites
-Node.js 18+
-npm or yarn
-NASA API key (free at 
-api.nasa.gov
-)
-Installation
-Clone the repository
-bash
+- **Real-Time Solar Data** — Live monitoring of solar flares, coronal mass ejections (CMEs), geomagnetic storms, and solar energetic particles
+- **Interactive Dashboard** — Clean, responsive interface with data visualizations
+- **Event Timeline** — Historical view of recent solar events with detailed metadata
+- **Impact Assessment** — Estimated Earth-impact predictions for tracked solar phenomena
+- **Dark/Light Mode** — Comfortable viewing in any lighting condition
 
+## 🛠️ Tech Stack
 
-git clone [github.com](https://github.com/aryan11singh/Solar-weather-monitoring-system.git)
-cd Solar-weather-monitoring-system
-Install dependencies
-bash
+| Category   | Technology                            |
+| ---------- | ------------------------------------- |
+| Frontend   | HTML, CSS, JavaScript                 |
+| Backend    | Python (`http.server` proxy)          |
+| Space Data | NASA DONKI & NOAA Space Weather feeds |
+| Earth API  | Open-Meteo Forecast & Nominatim       |
 
+## 🚀 Getting Started
 
-npm install
-Configure environment variables Create a .env file in the root directory:
-env
+### Prerequisites
 
+- Python 3.x
+- Optional NASA API key ([api.nasa.gov](https://api.nasa.gov/))
 
-VITE_NASA_API_KEY=your_nasa_api_key_here
-Start the development server
-bash
+### Installation
 
+1. Clone the repository:
 
-npm run dev
-Open your browser Navigate to [localhost](http://localhost:5173)
-📁 Project Structure
+   ```bash
+   git clone https://github.com/aryan11singh/Solar-weather-monitoring-system.git
+   cd Solar-weather-monitoring-system
+   ```
 
+2. Start the server:
 
+   ```bash
+   python server.py
+   ```
+
+3. Open your browser at `http://localhost:8181`.
+
+## 📁 Project Structure
+
+```text
 Solar-weather-monitoring-system/
-├── public/
-├── src/
-│   ├── assets/          # Static assets (images, icons)
-│   ├── components/      # Reusable React components
-│   ├── App.jsx          # Main application component
-│   ├── App.css          # Global styles
-│   ├── index.css        # Tailwind directives
-│   └── main.jsx         # Application entry point
-├── .env                 # Environment variables (create locally)
-├── eslint.config.js     # ESLint configuration
-├── tailwind.config.js   # Tailwind CSS configuration
-├── vite.config.js       # Vite configuration
-└── package.json
-📡 API Reference
-This project uses NASA's DONKI (Space Weather Database Of Notifications, Knowledge, Information) API to fetch real-time solar weather data.
+├── data/
+├── api.js
+├── app.js
+├── index.html
+├── login.css
+├── login.html
+├── login.js
+├── render.yaml
+├── server.py
+├── style.css
+└── README.md
+```
 
-Endpoint	Description
-/CME	Coronal Mass Ejections
-/FLR	Solar Flares
-/GST	Geomagnetic Storms
-/SEP	Solar Energetic Particles
-For full API documentation, visit 
-api.nasa.gov
-.
+## 📡 API Reference
 
-🧑‍💻 Available Scripts
+This project serves space-weather feeds and proxies live weather/geocoding requests via `server.py`.
 
-
-Command	Description
-npm run dev	Start development server
-npm run build	Build for production
-npm run preview	Preview production build
-npm run lint	Run ESLint
+| Endpoint                 | Description                        |
+| ------------------------ | ---------------------------------- |
+| `/data/solar_wind.json`  | Local NOAA-format solar wind feed  |
+| `/data/kp_index.json`    | Geomagnetic Kp index & forecasts   |
+| `/data/cme.json`         | Coronal Mass Ejection (CME) events |
+| `/api/weather`           | Open-Meteo Earth weather proxy     |
+| `/api/geocode`           | Nominatim city geocoding proxy     |
