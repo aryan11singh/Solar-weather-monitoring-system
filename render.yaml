@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: solar-weather-monitoring
+    runtime: python
+    buildCommand: ""
+    startCommand: python server.py

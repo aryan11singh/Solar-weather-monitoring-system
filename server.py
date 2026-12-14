@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, urllib.request, urllib.parse
+import json, os, urllib.request, urllib.parse
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 LOCAL_DATA = {
@@ -78,6 +78,7 @@ class Handler(SimpleHTTPRequestHandler):
         print(fmt % args)  # enable logs
 
 if __name__ == '__main__':
-    server = HTTPServer(('', 8181), Handler)
-    print('Solar Weather Server running at http://localhost:8181')
+    port = int(os.environ.get('PORT', '8181'))
+    server = HTTPServer(('0.0.0.0', port), Handler)
+    print(f'Solar Weather Server running at http://0.0.0.0:{port}')
     server.serve_forever()
