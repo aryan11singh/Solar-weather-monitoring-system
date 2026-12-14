@@ -2,5 +2,7 @@ services:
   - type: web
     name: solar-weather-monitoring
     runtime: python
-    buildCommand: ""
+    plan: free
+    buildCommand: python --version
     startCommand: python server.py
+    healthCheckPath: /
