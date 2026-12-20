@@ -85,7 +85,7 @@ function setLocation(lat, lon, city) {
 async function detectLocationByIP() {
   try {
     const d = await fetch('/api/ip-location').then(r => r.json());
-    if (d.latitude && d.longitude) {
+    if (Number.isFinite(d.latitude) && Number.isFinite(d.longitude)) {
       const city = [d.city, d.region, d.country_name].filter(Boolean).join(', ');
       _activeLocation = { lat: d.latitude, lon: d.longitude, city };
       return _activeLocation;
